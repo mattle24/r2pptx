@@ -103,3 +103,23 @@ describe("slide numbers", {
     suppressWarnings(write_pptx(presentation, path))
   })
 })
+
+describe("vignette documentation", {
+  it("uses browseURL instead of system() in basic_usage vignette", {
+    skip_if_not_installed("knitr")
+    vignette_path <- test_path("..", "..", "vignettes", "basic_usage.Rmd")
+    skip_if_not(file.exists(vignette_path))
+
+    purled <- knitr::purl(
+      vignette_path,
+      output = tempfile(fileext = ".R"),
+      quiet = TRUE
+    )
+    on.exit(unlink(purled), add = TRUE)
+
+    exprs <- parse(purled)
+    symbols <- unlist(lapply(exprs, all.names))
+    expect_false("system" %in% symbols)
+    expect_true("browseURL" %in% symbols)
+  })
+})
