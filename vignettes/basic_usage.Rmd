@@ -117,7 +117,7 @@ And then we can write the `presentation` to PowerPoint.
 ```{r}
 ppt_path <- tempfile(fileext = ".pptx")
 write_pptx(presentation, ppt_path)
-if (interactive()) system(paste("open", ppt_path))
+if (interactive()) browseURL(ppt_path)
 ```
 
 And you have a slide deck! Congrats!
